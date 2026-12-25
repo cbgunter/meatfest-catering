@@ -16,6 +16,10 @@ Parameters:
   FromEmail:
     Type: String
     Description: Verified SES sender email identity to send from
+  ForwarderFunctionName:
+    Type: String
+    Default: MeatfestEmailForwarder
+    Description: Email forwarder function (managed outside this template) to alarm on
 
 Resources:
   LeadsTable:
@@ -33,6 +37,10 @@ Resources:
   FormHttpApi:
     Type: AWS::Serverless::HttpApi
     Properties:
+      # Caps the whole form API, so a flood cannot use up the account's Lambda capacity.
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 2
+        ThrottlingBurstLimit: 5
       CorsConfiguration:
         AllowOrigins:
           - "*"
@@ -69,6 +77,84 @@ Resources:
             ApiId: !Ref FormHttpApi
             Path: /submit
             Method: POST
+
+  # Failure alerts. AWS emails a confirmation link that must be clicked once.
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: meatfest-alerts
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref ToEmail
+
+  FormErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: meatfest-form-errors
+      AlarmDescription: The website form handler crashed or timed out. Check its logs.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref FormFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+  FormSaveFailedAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: meatfest-form-server-errors
+      AlarmDescription: The form returned a server error, so a customer's submission was lost.
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref FormHttpApi
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+  FormEmailAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: meatfest-form-email-failures
+      AlarmDescription: A form was saved but its email failed to send. The lead is in the DynamoDB table.
+      Namespace: Meatfest
+      MetricName: EmailFailures
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
+
+  ForwarderErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: meatfest-forwarder-errors
+      AlarmDescription: An incoming email could not be forwarded. It is still in the meatfest-email-storage bucket.
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref ForwarderFunctionName
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopic]
 
 Outputs:
   ApiBaseUrl:

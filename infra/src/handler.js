@@ -1,6 +1,6 @@
 const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2');
 const { DynamoDBClient, PutItemCommand } = require('@aws-sdk/client-dynamodb');
-const { v4: uuidv4 } = require('uuid');
+const { randomUUID } = require('crypto');
 
 const ses = new SESv2Client({});
 const ddb = new DynamoDBClient({});
@@ -26,6 +26,30 @@ function sanitize(s){
   return s.replace(/[\u0000-\u001F\u007F]/g,'').trim();
 }
 
+// Longest accepted value per field. The forms set the same maxlength.
+const LIMITS = { name: 100, email: 254, phone: 30, eventDate: 10, eventLocation: 200, eventType: 40, headcount: 6, message: 5000 };
+
+// The auto-reply repeats the name to whatever address was entered, so a link
+// there would let anyone send their own advertising from this domain.
+const LINK = /:\/\/|www\.|@|[\p{L}\p{N}-]\.\p{L}{2,}/iu;
+
+function problemWith(fields){
+  if(!fields.name || !fields.email) return 'Name and email are required.';
+  if(Object.keys(LIMITS).some(key => fields[key].length > LIMITS[key])) return 'One of your answers is too long. Please shorten it.';
+  if(!/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(fields.email)) return 'Please enter a valid email address.';
+  if(LINK.test(fields.name)) return 'Please enter just your name, without links or web addresses.';
+  if(fields.eventDate && !/^\d{4}-\d{2}-\d{2}$/.test(fields.eventDate)) return 'Please choose a valid event date.';
+  return '';
+}
+
+// CloudWatch turns this log line into the metric that the email alarm watches.
+function countEmailFailure(){
+  process.stdout.write(JSON.stringify({
+    _aws: { Timestamp: Date.now(), CloudWatchMetrics: [{ Namespace: 'Meatfest', Dimensions: [[]], Metrics: [{ Name: 'EmailFailures', Unit: 'Count' }] }] },
+    EmailFailures: 1
+  }) + '\n');
+}
+
 exports.submit = async (event) => {
   if(event.requestContext && event.requestContext.http && event.requestContext.http.method === 'OPTIONS'){
     return { statusCode: 204, headers: corsHeaders(), body: '' };
@@ -33,12 +57,12 @@ exports.submit = async (event) => {
 
   let payload = {};
   try{
-    payload = JSON.parse(event.body || '{}');
+    payload = JSON.parse(event.body || '{}') || {};
   }catch{
     return response(400, { message: 'Invalid JSON' });
   }
 
-  const type = sanitize(payload.type || 'contact');
+  const type = payload.type === 'request' ? 'request' : 'contact';
   const name = sanitize(payload.name);
   const email = sanitize(payload.email);
   const phone = sanitize(payload.phone);
@@ -48,11 +72,12 @@ exports.submit = async (event) => {
   const headcount = sanitize(String(payload.headcount||''));
   const message = sanitize(payload.message);
 
-  if(!name || !email){
-    return response(400, { message: 'Name and email are required.' });
+  const problem = problemWith({ name, email, phone, eventDate, eventLocation, eventType, headcount, message });
+  if(problem){
+    return response(400, { message: problem });
   }
 
-  const id = uuidv4();
+  const id = randomUUID();
   const createdAt = new Date().toISOString();
 
   const item = {
@@ -141,6 +166,7 @@ This is an automated confirmation. Please do not reply to this email.`;
     }));
   }catch(err){
     console.error('SES error', err);
+    countEmailFailure();
     // Still return success to not leak email failures to users
   }
 

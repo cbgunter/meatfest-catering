@@ -107,11 +107,18 @@
         headers:{'Content-Type':'application/json'},
         body: JSON.stringify(payload)
       });
-      if(!res.ok) throw new Error('Request failed with ' + res.status);
+      if(!res.ok){
+        const data = await res.json().catch(()=>({}));
+        const err = new Error('Request failed with ' + res.status);
+        // A 400 says what the customer needs to change.
+        if(res.status === 400) err.shown = data.message;
+        if(res.status === 429) err.shown = 'We are getting a lot of requests. Please wait a minute and try again.';
+        throw err;
+      }
       showConfirmation(form, kind);
     }catch(err){
       console.error(err);
-      setStatus(status, failed);
+      setStatus(status, err.shown || failed);
       submitBtn.disabled = false;
       submitBtn.textContent = label;
     }
