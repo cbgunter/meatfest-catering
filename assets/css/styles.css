@@ -64,6 +64,7 @@ h3{font-size:1.3rem;margin:0 0 .4rem;color:var(--brand)}
 .about>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:.8rem}
 .about h2{margin-bottom:1rem}
 .about p{margin:0 0 1.25rem}
+.about p:last-child{margin-bottom:0}
 .lede{font-size:1.3rem;line-height:1.5}
 
 /* Photo grid */
@@ -81,7 +82,6 @@ h3{font-size:1.3rem;margin:0 0 .4rem;color:var(--brand)}
 .card img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .card-body{padding:1.25rem}
 .card p{margin:0;color:var(--muted)}
-.section-cta{text-align:center;margin:2.5rem 0 0}
 
 /* Inner pages */
 .page-main{padding-block:2.5rem 3.5rem}
