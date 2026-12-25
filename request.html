@@ -11,93 +11,118 @@
   <meta property="og:url" content="https://meatfestcatering.com/request.html">
   <meta property="og:title" content="Request Catering • Meatfest Catering">
   <meta property="og:description" content="Request a catering quote in Columbus, OH.">
+  <meta property="og:image" content="https://www.meatfestcatering.com/assets/img/web/share.jpg">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <header class="header">
     <div class="container nav">
       <a class="logo" href="/">MEATFEST CATERING</a>
-      <nav class="nav-links" data-nav>
-        <a href="/request.html" class="btn-request">Request Catering</a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link nav-phone" href="tel:+16146536410">(614) 653-6410</a>
+        <a class="nav-link" href="/contact.html">Contact</a>
+        <a href="/request.html" class="btn-request" aria-current="page">Request Catering</a>
       </nav>
     </div>
   </header>
 
   <main class="container section page-main">
     <h1>Request Catering</h1>
-    <p class="helper">Share a few details and we'll get back with a quote.</p>
+    <p class="intro">Share a few details and we’ll get back to you with a quote.</p>
 
-    <form id="request-form" class="form" novalidate>
-      <!-- Honeypot field (hidden from users) -->
-      <input type="text" name="website" style="position:absolute;left:-9999px;width:1px;height:1px;" tabindex="-1" autocomplete="off" />
+    <div class="with-aside">
+      <form id="request-form" class="form panel" novalidate>
+          <!-- Honeypot field (hidden from users) -->
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label class="required" for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="required" for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>About your event</legend>
+          <div class="form-grid">
+            <div class="field">
+              <label for="eventDate">Event date</label>
+              <input id="eventDate" name="eventDate" type="date">
+            </div>
+            <div class="field">
+              <label for="headcount">Estimated headcount</label>
+              <input id="headcount" name="headcount" type="number" min="1" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="eventLocation">Event location</label>
+              <input id="eventLocation" name="eventLocation" type="text" placeholder="City or venue name">
+            </div>
+            <div class="field">
+              <label for="eventType">Event type</label>
+              <select id="eventType" name="eventType">
+                <option value="">Select…</option>
+                <option>Corporate</option>
+                <option>Wedding</option>
+                <option>Private Party</option>
+                <option>Tailgate</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="required" for="message">What are you looking for?</label>
+            <textarea id="message" name="message" placeholder="Menu ideas, budget, timing, dietary restrictions…" required></textarea>
+          </div>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Submit Request</button>
+          <span class="small">We typically reply within 1 business day.</span>
+        </div>
+      </form>
 
-      <div class="grid form-grid">
-        <div class="field">
-          <label class="required" for="name">Your name</label>
-          <input id="name" name="name" autocomplete="name" required />
-        </div>
-        <div class="field">
-          <label class="required" for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
-        </div>
-        <div class="field">
-          <label for="phone">Phone</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" />
-        </div>
-        <div class="field">
-          <label for="eventDate">Event date</label>
-          <input id="eventDate" name="eventDate" type="date" />
-        </div>
-        <div class="field">
-          <label for="eventLocation">Event location</label>
-          <input id="eventLocation" name="eventLocation" type="text" placeholder="City or venue name" />
-        </div>
-        <div class="field">
-          <label for="eventType">Event type</label>
-          <select id="eventType" name="eventType">
-            <option value="">Select…</option>
-            <option>Corporate</option>
-            <option>Wedding</option>
-            <option>Private Party</option>
-            <option>Tailgate</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="headcount">Estimated headcount</label>
-          <input id="headcount" name="headcount" type="number" min="1" step="1" />
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="required" for="message">What are you looking for?</label>
-        <textarea id="message" name="message" placeholder="Menu ideas, budget, timing, dietary restrictions…"></textarea>
-      </div>
-
-      <div class="form-actions">
-        <button class="btn primary" type="submit">Submit Request</button>
-        <span class="small">We typically reply within 1 business day.</span>
-      </div>
-    </form>
+      <aside class="panel aside">
+        <h2>Rather talk?</h2>
+        <p class="aside-phone"><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p class="small">Mon–Fri, 9am–6pm Eastern</p>
+        <h2>Service area</h2>
+        <p class="small">Columbus, Ohio and surrounding communities within 50 miles.</p>
+      </aside>
+    </div>
   </main>
 
-  <script>
-    // Set minimum date to today
-    const eventDateInput = document.getElementById('eventDate');
-    const today = new Date().toISOString().split('T')[0];
-    eventDateInput.setAttribute('min', today);
-  </script>
-
   <footer class="footer">
-    <div class="container">
-      <div>© <span id="y"></span> Meatfest Catering • Columbus, Ohio</div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">Meatfest Catering</p>
+        <p>Serving Columbus, Ohio and communities within 50 miles</p>
+      </div>
+      <div>
+        <p><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p><a href="mailto:meatfestcatering@gmail.com">meatfestcatering@gmail.com</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/request.html">Request Catering</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
     </div>
+    <p class="container footer-legal">© <span id="y"></span> Meatfest Catering</p>
   </footer>
 
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/forms.js"></script>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>

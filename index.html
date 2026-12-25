@@ -11,14 +11,16 @@
   <meta property="og:url" content="https://meatfestcatering.com/">
   <meta property="og:title" content="Meatfest Catering • Columbus, Ohio">
   <meta property="og:description" content="Columbus, OH catering specializing in smoked meats, events, and corporate gatherings.">
-  <meta property="og:image" content="/assets/img/logo.svg">
+  <meta property="og:image" content="https://www.meatfestcatering.com/assets/img/web/share.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Meatfest Catering • Columbus, Ohio">
   <meta name="twitter:description" content="Columbus, OH catering specializing in smoked meats, events, and corporate gatherings.">
+  <meta name="twitter:image" content="https://www.meatfestcatering.com/assets/img/web/share.jpg">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <!-- Structured Data for Local Business -->
@@ -28,7 +30,7 @@
     "@type": "FoodEstablishment",
     "name": "Meatfest Catering",
     "description": "Columbus, OH catering specializing in smoked meats, BBQ, corporate events, weddings, and private parties. Serving Columbus and surrounding communities within 50 miles.",
-    "image": "https://www.meatfestcatering.com/assets/img/logo.svg",
+    "image": "https://www.meatfestcatering.com/assets/img/web/share.jpg",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Columbus",
@@ -74,110 +76,104 @@
   <header class="header">
     <div class="container nav">
       <a class="logo" href="/">MEATFEST CATERING</a>
-      <nav class="nav-links" data-nav>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link nav-phone" href="tel:+16146536410">(614) 653-6410</a>
+        <a class="nav-link" href="/contact.html">Contact</a>
         <a href="/request.html" class="btn-request">Request Catering</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Full-width Hero with Background Image -->
-    <section class="hero-fullwidth" style="background-image: url('/assets/img/mixed-grill.jpg');">
-      <div class="hero-overlay">
-        <h1 class="hero-title">MEATFEST CATERING</h1>
-        <p class="hero-subtitle">THE SOLUTION TO THE PROBLEM OF WHAT TO SERVE</p>
+    <section class="hero">
+      <img class="hero-bg" src="/assets/img/web/hero.jpg" alt="" width="1080" height="675" fetchpriority="high">
+      <div class="hero-content">
+        <img class="hero-logo" src="/assets/img/web/logo-cream.png" alt="Meatfest formula: pig squared plus cow cubed plus turkey squared, over fire, to the power of infinity" width="643" height="213">
+        <h1>Smoked BBQ Catering in Columbus</h1>
+        <p class="tagline">The solution to the problem of what to serve</p>
+        <a href="/request.html" class="btn primary">Request Catering</a>
       </div>
     </section>
 
-    <!-- About Us Section -->
-    <section class="about-section">
+    <section class="section container about">
+      <img src="/assets/img/web/about-sliced.jpg" alt="Sliced smoked beef, pink inside with a dark crust, on a cutting board" width="900" height="1125" loading="lazy">
+      <div>
+        <h2>About Us</h2>
+        <p class="lede">Slow-smoked brisket, ribs, sides and custom BBQ spreads with rich flavor and hearty portions.</p>
+        <p>Backyard party, corporate event, wedding or festival, we bring the smoke, the sizzle and the feast. We don’t just cater, we create carnivorous celebrations.</p>
+        <a href="/request.html" class="btn primary">Request Catering</a>
+      </div>
+    </section>
+
+    <section class="section band">
       <div class="container">
-        <h2>ABOUT US</h2>
-        <p>Meatfest Catering is your go-to source for unforgettable, flavor-packed catering specializing in slow-smoked meats and bold, crowd-pleasing dishes. Whether you're hosting a backyard party, corporate event, wedding, or festival, we bring the smoke, the sizzle, and the feast. From brisket and ribs to smoked sides and custom BBQ spreads, Meatfest delivers rich flavors and hearty portions that keep guests coming back for more. We don't just cater — we create carnivorous celebrations.</p>
-        <a href="/request.html" class="btn primary">Catering Request</a>
-      </div>
-    </section>
-
-    <!-- Image Carousel -->
-    <section class="carousel-section">
-      <div class="carousel-container">
-        <div class="carousel-slides">
-          <div class="carousel-slide active">
-            <img src="/assets/img/mixed-grill.jpg" alt="Sausages and steaks on the grill for a classic BBQ spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/ribs-smoker.jpg" alt="Seasoned pork ribs on the smoker getting that perfect bark">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/20161015_090646.jpg" alt="Baby back ribs smoking low and slow with beautiful caramelization">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8575.JPEG" alt="Meatfest catering spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8576.JPEG" alt="Meatfest catering spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8581.JPEG" alt="Meatfest catering spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8591.JPEG" alt="Meatfest catering spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8613.JPEG" alt="Meatfest catering spread">
-          </div>
-          <div class="carousel-slide">
-            <img src="/assets/img/IMG_8627.JPEG" alt="Meatfest catering spread">
-          </div>
+        <h2>From the Smoker</h2>
+        <div class="photo-grid">
+        <figure class="tall"><img src="/assets/img/web/turkey.jpg" alt="Whole smoked turkey with deep mahogany skin on a carving board" width="800" height="1200" loading="lazy"></figure>
+        <figure><img src="/assets/img/web/spatchcock.jpg" alt="Two spatchcocked turkeys on the smoker" width="900" height="675" loading="lazy"></figure>
+        <figure><img src="/assets/img/web/ribs.jpg" alt="Racks of ribs with a red bark on the smoker" width="900" height="675" loading="lazy"></figure>
+        <figure class="tall"><img src="/assets/img/web/brisket.jpg" alt="Whole smoked brisket with a dark crust, resting in foil" width="800" height="1200" loading="lazy"></figure>
+        <figure><img src="/assets/img/web/pork-belly.jpg" alt="Smoked pork belly slabs and bite-size cubes" width="900" height="675" loading="lazy"></figure>
+        <figure><img src="/assets/img/web/stacked-ribs.jpg" alt="Finished racks of ribs stacked in a serving pan" width="900" height="675" loading="lazy"></figure>
         </div>
-        <div class="carousel-dots">
-          <button class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
-          <button class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
-          <button class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
-          <button class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
-          <button class="carousel-dot" data-slide="4" aria-label="Slide 5"></button>
-          <button class="carousel-dot" data-slide="5" aria-label="Slide 6"></button>
-          <button class="carousel-dot" data-slide="6" aria-label="Slide 7"></button>
-          <button class="carousel-dot" data-slide="7" aria-label="Slide 8"></button>
-          <button class="carousel-dot" data-slide="8" aria-label="Slide 9"></button>
-        </div>
-      </div>
-      <div class="container" style="text-align:center;padding-top:1.5rem;">
-        <a href="/request.html" class="btn primary">Catering Request</a>
       </div>
     </section>
 
     <section class="section container">
       <h2>Popular Services</h2>
-      <div class="grid cards">
+      <div class="cards">
         <div class="card">
-          <h3>Corporate Lunches</h3>
-          <p>Reliable delivery, on-time setup, and hot, hearty food for teams of any size.</p>
+          <img src="/assets/img/web/card-corporate.jpg" alt="" width="700" height="467" loading="lazy">
+          <div class="card-body">
+            <h3>Corporate Lunches</h3>
+            <p>Reliable delivery, on-time setup, and hot, hearty food for teams of any size.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Weddings & Receptions</h3>
-          <p>From buffet to plated, we’ll build a menu that fits your day.</p>
+          <img src="/assets/img/web/card-weddings.jpg" alt="" width="700" height="467" loading="lazy">
+          <div class="card-body">
+            <h3>Weddings &amp; Receptions</h3>
+            <p>From buffet to plated, we’ll build a menu that fits your day.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Game Days & Tailgates</h3>
-          <p>Smoked classics and sharable trays—perfect for big groups.</p>
+          <img src="/assets/img/web/card-tailgates.jpg" alt="" width="700" height="467" loading="lazy">
+          <div class="card-body">
+            <h3>Game Days &amp; Tailgates</h3>
+            <p>Smoked classics and sharable trays, perfect for big groups.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Private Events</h3>
-          <p>Backyard parties, birthdays, graduations, and everything in between.</p>
+          <img src="/assets/img/web/card-private.jpg" alt="" width="700" height="467" loading="lazy">
+          <div class="card-body">
+            <h3>Private Events</h3>
+            <p>Backyard parties, birthdays, graduations, and everything in between.</p>
+          </div>
         </div>
       </div>
+      <p class="section-cta"><a href="/request.html" class="btn primary">Request Catering</a></p>
     </section>
-</main>
+  </main>
 
-  <footer class="footer-red">
-    <div class="container">
-      <p>Catering services available around: [ Columbus, OH ]</p>
-      <p>Phone: [ 614.653.6410 ]</p>
-      <p>Email: [meatfestcatering@gmail.com]</p>
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">Meatfest Catering</p>
+        <p>Serving Columbus, Ohio and communities within 50 miles</p>
+      </div>
+      <div>
+        <p><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p><a href="mailto:meatfestcatering@gmail.com">meatfestcatering@gmail.com</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/request.html">Request Catering</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
     </div>
+    <p class="container footer-legal">© <span id="y"></span> Meatfest Catering</p>
   </footer>
 
-  <script src="/assets/js/main.js"></script>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -11,15 +11,19 @@
   <meta property="og:url" content="https://meatfestcatering.com/contact.html">
   <meta property="og:title" content="Contact • Meatfest Catering">
   <meta property="og:description" content="Contact Meatfest Catering in Columbus, Ohio.">
+  <meta property="og:image" content="https://www.meatfestcatering.com/assets/img/web/share.jpg">
 
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <header class="header">
     <div class="container nav">
       <a class="logo" href="/">MEATFEST CATERING</a>
-      <nav class="nav-links" data-nav>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link nav-phone" href="tel:+16146536410">(614) 653-6410</a>
+        <a class="nav-link" href="/contact.html" aria-current="page">Contact</a>
         <a href="/request.html" class="btn-request">Request Catering</a>
       </nav>
     </div>
@@ -27,57 +31,67 @@
 
   <main class="container section page-main">
     <h1>Contact Us</h1>
-    <div class="grid contact-grid">
-      <div>
-        <p>Have a question about menus, availability, or logistics? Send us a note and we'll be in touch.</p>
-        <div class="card">
-          <strong>Phone</strong>
-          <p><a href="tel:+16146536410">(614) 653-6410</a></p>
-          <p class="small">Available Mon-Fri 9am-6pm EST</p>
-        </div>
-        <div class="card" style="margin-top:1rem;">
-          <strong>Service Area</strong>
-          <p class="small">Columbus, OH and surrounding communities within 50 miles.</p>
-        </div>
-      </div>
-      <div>
-        <form id="contact-form" class="form" novalidate>
-          <!-- Honeypot field (hidden from users) -->
-          <input type="text" name="website" style="position:absolute;left:-9999px;width:1px;height:1px;" tabindex="-1" autocomplete="off" />
+    <p class="intro">Have a question about menus, availability, or logistics? Send us a note and we’ll be in touch.</p>
 
-          <div class="field">
-            <label class="required" for="name">Your name</label>
-            <input id="name" name="name" autocomplete="name" required />
-          </div>
-          <div class="field">
-            <label class="required" for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" />
-          </div>
-          <div class="field">
-            <label class="required" for="message">Message</label>
-            <textarea id="message" name="message"></textarea>
-          </div>
-          <div class="form-actions">
-            <button class="btn primary" type="submit">Send Message</button>
-            <span class="small">We'll reply by email.</span>
-          </div>
-        </form>
-      </div>
+    <div class="with-aside">
+      <form id="contact-form" class="form panel" novalidate>
+          <!-- Honeypot field (hidden from users) -->
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+            <div class="field">
+              <label class="required" for="name">Your name</label>
+              <input id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="required" for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+        </div>
+        <div class="field">
+          <label class="required" for="message">Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Send Message</button>
+          <span class="small">We’ll reply by email.</span>
+        </div>
+      </form>
+
+      <aside class="panel aside">
+        <h2>Phone</h2>
+        <p class="aside-phone"><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p class="small">Mon–Fri, 9am–6pm Eastern</p>
+        <h2>Service area</h2>
+        <p class="small">Columbus, Ohio and surrounding communities within 50 miles.</p>
+      </aside>
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div>© <span id="y"></span> Meatfest Catering • Columbus, Ohio</div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">Meatfest Catering</p>
+        <p>Serving Columbus, Ohio and communities within 50 miles</p>
+      </div>
+      <div>
+        <p><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p><a href="mailto:meatfestcatering@gmail.com">meatfestcatering@gmail.com</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/request.html">Request Catering</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
     </div>
+    <p class="container footer-legal">© <span id="y"></span> Meatfest Catering</p>
   </footer>
 
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
   <script src="/assets/js/config.js"></script>
   <script src="/assets/js/forms.js"></script>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
 </body>
 </html>

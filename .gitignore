@@ -24,3 +24,6 @@ infra/src/package-lock.json
 # Email forwarder build artifacts
 infra/email-forwarder/node_modules/
 infra/email-forwarder/*.zip
+
+# Full-size photo originals (web copies live in assets/img/web)
+photo-originals/

@@ -5,44 +5,47 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Page Not Found • Meatfest Catering</title>
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
   <header class="header">
     <div class="container nav">
       <a class="logo" href="/">MEATFEST CATERING</a>
-      <nav class="nav-links" data-nav>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link nav-phone" href="tel:+16146536410">(614) 653-6410</a>
+        <a class="nav-link" href="/contact.html">Contact</a>
         <a href="/request.html" class="btn-request">Request Catering</a>
       </nav>
     </div>
   </header>
 
-  <main class="container section page-main" style="text-align:center;">
-    <h1 style="font-size:3rem;margin-bottom:0.5rem;">404</h1>
-    <h2 style="font-weight:normal;color:var(--muted);">Page Not Found</h2>
-    <p style="margin:1.5rem 0;">Sorry, we can't find the page you're looking for. But we can help you find some great BBQ!</p>
-
-    <div class="btns" style="justify-content:center;margin-top:2rem;">
+  <main class="container section page-main center">
+    <h1>Page Not Found</h1>
+    <p class="intro">Sorry, we can’t find that page. But we can help you find some great BBQ!</p>
+    <div class="btns">
       <a class="btn primary" href="/">Go Home</a>
       <a class="btn" href="/request.html">Request Catering</a>
-    </div>
-
-    <div style="margin-top:3rem;">
-      <div class="card" style="max-width:500px;margin:0 auto;text-align:left;">
-        <h3>Quick Links</h3>
-        <ul style="list-style:none;padding:0;margin:0.5rem 0 0;">
-          <li style="margin:0.5rem 0;"><a href="/">Homepage</a> - Learn about our services</li>
-          <li style="margin:0.5rem 0;"><a href="/request.html">Request Catering</a> - Get a quote</li>
-          <li style="margin:0.5rem 0;"><a href="/contact.html">Contact</a> - Send us a message</li>
-        </ul>
-      </div>
     </div>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <div>© <span id="y"></span> Meatfest Catering • Columbus, Ohio</div>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">Meatfest Catering</p>
+        <p>Serving Columbus, Ohio and communities within 50 miles</p>
+      </div>
+      <div>
+        <p><a href="tel:+16146536410">(614) 653-6410</a></p>
+        <p><a href="mailto:meatfestcatering@gmail.com">meatfestcatering@gmail.com</a></p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/request.html">Request Catering</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
     </div>
+    <p class="container footer-legal">© <span id="y"></span> Meatfest Catering</p>
   </footer>
 
   <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
