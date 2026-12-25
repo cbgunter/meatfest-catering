@@ -14,8 +14,12 @@ env:
   SAM_BUCKET: ${{ vars.SAM_BUCKET }}
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
     name: Build and Deploy SAM
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -32,6 +36,11 @@ jobs:
         with:
           role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
 
       - name: Setup SAM CLI
         uses: aws-actions/setup-sam@v2
@@ -64,3 +73,43 @@ jobs:
                 ToEmail=${{ secrets.TO_EMAIL }} \
                 FromEmail=${{ secrets.FROM_EMAIL }} ; \
           fi
+
+  forwarder:
+    name: Deploy Email Forwarder
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: infra/email-forwarder
+    env:
+      FUNCTION_NAME: MeatfestEmailForwarder
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_OIDC_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Package
+        run: |
+          npm ci --omit=dev
+          zip -qr email-forwarder.zip email-forwarder.js package.json node_modules
+
+      # Updates code and runtime only; FORWARD_MAPPING and the SES rule are left as they are.
+      - name: Deploy
+        run: |
+          aws lambda update-function-code --function-name "$FUNCTION_NAME" --zip-file fileb://email-forwarder.zip > /dev/null
+          aws lambda wait function-updated --function-name "$FUNCTION_NAME"
+          aws lambda update-function-configuration --function-name "$FUNCTION_NAME" --runtime nodejs24.x > /dev/null
+          aws lambda wait function-updated --function-name "$FUNCTION_NAME"

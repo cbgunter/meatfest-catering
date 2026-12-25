@@ -1,0 +1,25 @@
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: aws-actions/setup-sam@v2
+      - name: Check JavaScript syntax
+        run: |
+          for f in assets/js/*.js infra/src/*.js infra/email-forwarder/*.js; do
+            node --check "$f"
+          done
+      - name: Validate SAM template
+        run: sam validate --lint --region us-east-1 --template-file infra/template.yaml

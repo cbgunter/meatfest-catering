@@ -15,8 +15,12 @@ env:
   API_BASE_URL: ${{ vars.API_BASE_URL }}
 
 jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
   deploy:
     name: Sync to S3
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -47,12 +51,9 @@ jobs:
             --exclude "infra/*" \
             --exclude ".git/*" \
             --exclude ".github/*" \
-            --exclude "scripts/*" \
             --exclude ".claude/*" \
             --exclude ".gitignore" \
             --exclude "*.md" \
-            --exclude "deploy.sh" \
-            --exclude "deploy.ps1" \
             --exclude "**/config.example.js" \
             --exclude "**/.DS_Store"
 

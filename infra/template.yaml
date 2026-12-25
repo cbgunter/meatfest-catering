@@ -4,7 +4,7 @@ Description: Meatfest Catering - Serverless form backend (API Gateway + Lambda +
 
 Globals:
   Function:
-    Runtime: nodejs18.x
+    Runtime: nodejs24.x
     Timeout: 15
     MemorySize: 256
     Tracing: Active
