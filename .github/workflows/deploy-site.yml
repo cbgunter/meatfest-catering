@@ -48,6 +48,11 @@ jobs:
             --exclude ".git/*" \
             --exclude ".github/*" \
             --exclude "scripts/*" \
+            --exclude ".claude/*" \
+            --exclude ".gitignore" \
+            --exclude "*.md" \
+            --exclude "deploy.sh" \
+            --exclude "deploy.ps1" \
             --exclude "**/config.example.js" \
             --exclude "**/.DS_Store"
 
